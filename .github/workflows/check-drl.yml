@@ -3,7 +3,7 @@ name: Check IUH DRL Activities
 on:
   schedule:
     # Chạy tự động mỗi 5 phút (24/7, kể cả khi tắt máy tính)
-    - cron: "*/5 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
