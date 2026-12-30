@@ -1,5 +1,5 @@
 {
   "initialized": false,
   "seenIds": [],
-  "notifiedSessionExpired": false
+  "notifiedSessionExpired": true
 }
