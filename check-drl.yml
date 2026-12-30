@@ -1,0 +1,45 @@
+name: Check IUH DRL Activities
+
+on:
+  schedule:
+    # Chạy tự động mỗi 5 phút (24/7, kể cả khi tắt máy tính)
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iuh-drl-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run IUH DRL check
+        env:
+          IUH_COOKIE: ${{ secrets.IUH_COOKIE }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          ONLY_WITH_POINTS: "true"
+          SKIP_FULL: "false"
+          MENTION_TEXT: ""
+        run: node check.mjs
+
+      - name: Save updated state.json
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "chore: update DRL state"
+            git push
+          fi
