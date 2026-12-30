@@ -1,5 +1,7 @@
 {
-  "initialized": false,
-  "seenIds": [],
-  "notifiedSessionExpired": true
+  "initialized": true,
+  "seenIds": [
+    "modal_4499"
+  ],
+  "notifiedSessionExpired": false
 }
